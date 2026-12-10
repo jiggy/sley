@@ -49,6 +49,10 @@ Python requires version 3.13 or newer. Package and runtime details live in the
 [Python](https://sley.jig.md/reference/python) and
 [TypeScript](https://sley.jig.md/reference/typescript) references.
 
+For coding agents, install the [Sley skill](skills/sley/SKILL.md) directly with
+`npx skills add jiggy/sley --skill sley`, or select it from the shared catalog
+with `npx skills add jiggy/skills`. The canonical bundle is maintained here.
+
 ## Start learning
 
 The [Quickstart](https://sley.jig.md/quickstart) takes one file from installation

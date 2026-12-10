@@ -80,11 +80,27 @@ jobs:
         if: github.event_name == 'pull_request'
         run: >-
           git diff --exit-code -- docs/examples/python.md
-          docs/examples/typescript.md skills/sley/references
+          docs/examples/typescript.md skills/sley/reference skills/sley/guides
 
       - name: Commit generated documentation on main
         if: github.event_name == 'push'
         uses: stefanzweifel/git-auto-commit-action@v7.2.0
         with:
           commit_message: Update generated documentation [skip ci]
-          file_pattern: docs/examples/python.md docs/examples/typescript.md skills/sley/references/*.md
+          file_pattern: docs/examples/python.md docs/examples/typescript.md skills/sley/reference/*.md skills/sley/guides/*.md
+
+  validate-skill:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Validate the portable Sley skill
+        uses: jiggy/skills/.github/actions/validate-skill@587f01d5e6aad28c66b0f9fbd9b5cf2bf965b4d8
+        with:
+          name: sley

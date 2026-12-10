@@ -6,7 +6,8 @@
 
 ## Ownership
 
-- Owns cross-client Agent Skills under `<name>/`.
+- Owns the canonical complete cross-client Agent Skills under `<name>/`.
+- `jiggy/skills` mirrors the public bundle; edit its source here, not in the catalog. Keep the upstream license inside the portable bundle.
 - Public docs and runtime contracts remain the source of truth for Sley behavior.
 
 ## Local Contracts
@@ -32,7 +33,7 @@
 - Run `node .github/scripts/generate-sley-skill.js`; a second run must leave no
   diff.
 - Run `uvx --from skills-ref agentskills validate skills/<name>` for each
-  changed skill.
+  changed skill. CI also uses the catalog's pinned portable-bundle validator with a read-only token.
 
 ## Child DOX Index
 
